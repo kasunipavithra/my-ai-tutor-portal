@@ -10,7 +10,7 @@ export function App() {
       <WelcomeCard name={userName} />
       <Card>
         <CardHeader>
-          <CardTitle>Today's goal</CardTitle>
+          <CardTitle>Today's goal - testing from windows</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">Finish 2 lessons and 1 revision check.</p>
