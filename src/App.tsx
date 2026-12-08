@@ -1,21 +1,22 @@
+import { BrowserRouter, Route, Routes } from 'react-router';
 import { AppLayout } from '@/components/layout/AppLayout';
-import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DashboardPage } from '@/pages/DashboardPage';
+import { CoursesPage } from '@/pages/CoursesPage';
+import { ProfilePage } from '@/pages/ProfilePage';
 
 export function App() {
   const userName = 'Kasuni'; // temporary: moves to mock data in M2, Context in M7
 
   return (
-    <AppLayout userName={userName}>
-      <WelcomeCard name={userName} />
-      <Card>
-        <CardHeader>
-          <CardTitle>Today's goal - testing from windows</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground">Finish 2 lessons and 1 revision check.</p>
-        </CardContent>
-      </Card>
-    </AppLayout>
+    <BrowserRouter>
+      <AppLayout userName={userName}>
+        {/* Only the page that matches the URL is shown here */}
+        <Routes>
+          <Route path="/" element={<DashboardPage userName={userName} />} />
+          <Route path="/courses" element={<CoursesPage />} />
+          <Route path="/profile" element={<ProfilePage userName={userName} />} />
+        </Routes>
+      </AppLayout>
+    </BrowserRouter>
   );
 }
